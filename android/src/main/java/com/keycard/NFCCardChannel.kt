@@ -69,7 +69,6 @@ class NFCCardChannel(keycardEvents: Map<String, KFunction0<Unit>>): BroadcastRec
         this.started = true;
 
         if (this.nfcAdapter != null) {
-          // The application context outlives the activity, which back finishes while the process lives on.
           val filter: IntentFilter = IntentFilter(NfcAdapter.ACTION_ADAPTER_STATE_CHANGED);
           activity.getApplicationContext().registerReceiver(this, filter);
         }
@@ -108,7 +107,6 @@ class NFCCardChannel(keycardEvents: Map<String, KFunction0<Unit>>): BroadcastRec
     }
 
     public fun startNFC(activity: Activity?): Unit {
-      // Reader mode belongs to the activity in front now: a reopened app runs in a new one.
       if (activity != null) {
         this.activity = activity;
       }
