@@ -36,7 +36,7 @@ class NFCCardManager(loopSleepMS: Long?) : Thread(), NfcAdapter.ReaderCallback {
     }
   }
 
-  // isConnected() stays true for a lost tag until it is closed; a tag that was already replaced is left alone
+  // isConnected() stays true for a lost tag until it is closed
   fun invalidateTag(expected: IsoDep? = null): Boolean {
     val dep = synchronized(lock) {
       val current = isoDep
@@ -68,7 +68,6 @@ class NFCCardManager(loopSleepMS: Long?) : Thread(), NfcAdapter.ReaderCallback {
 
   override fun run() {
     running = true
-    // tracks the tag, not presence: a rediscovery within the miss window replaces it without a gap
     var reported: IsoDep? = null
     var misses = 0
 

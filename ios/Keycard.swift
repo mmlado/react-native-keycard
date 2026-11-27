@@ -13,7 +13,6 @@ import os.log
 
   private static let nfcErrorDomain: String = "NFCError"
 
-  // NFCReaderError codes
   private static let tagConnectionLost = 100
   private static let retryExceeded = 101
   private static let tagResponseError = 102
@@ -102,7 +101,6 @@ import os.log
       },
       onTagDisconnect: {
         [weak self] in
-        // the controller has already restarted polling
         self?.cardLost(restartPolling: false)
       },
       onFailure: {

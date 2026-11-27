@@ -237,7 +237,6 @@ class NFCCardChannel(keycardEvents: Map<String, KFunction0<Unit>>) : BroadcastRe
     } catch (e: Exception) {
       when (e) {
         is TagLostException, is SecurityException, is IllegalStateException -> {
-          // a rediscovered tag may already have replaced the failed one: keep it
           if (cardManager.invalidateTag(dep)) {
             restartPolling()
           }

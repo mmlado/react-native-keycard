@@ -73,7 +73,6 @@ open class KeycardController: NSObject {
 
     /// Restarts RF polling.
     public func restartPolling() {
-        // the old tag's monitor would restart polling again once it notices the loss
         stopAvailabilityMonitoring()
         session.restartPolling()
     }
@@ -104,7 +103,6 @@ open class KeycardController: NSObject {
         replaceAvailabilityTimer(with: nil)
     }
 
-    // called from the session queue, the timer queue and the APDU thread
     private func replaceAvailabilityTimer(with timer: DispatchSourceTimer?) {
         timerLock.lock()
         let old = availabilityTimer
